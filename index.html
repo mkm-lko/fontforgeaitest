@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FontForge AI - Design Fonts From Imagination</title>
+    <meta name="description" content="Describe your dream typeface and let AI transform your ideas into a unique custom font family.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            <span>FontForge AI</span>
+        </div>
+        <div class="nav-links">
+            <a href="#generator">Generator</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#playground">Playground</a>
+        </div>
+        <button class="btn-primary btn-small">Get Started</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="reveal-text">Design Fonts From <span class="gradient-text">Imagination</span></h1>
+            <p class="subheadline">Describe your dream typeface and let AI transform your ideas into a unique custom font family.</p>
+            
+            <div class="prompt-container glass-panel">
+                <textarea id="main-prompt" placeholder="Describe your font... Example: futuristic cyberpunk handwritten font with sharp edges and glowing accents"></textarea>
+                <div style="margin-top: 1rem; width: 100%;">
+                    <input type="password" id="hf-token" placeholder="Hugging Face API Token" style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 8px; font-family: inherit;" value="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">
+                </div>
+                <div class="prompt-actions">
+                    <button id="hero-generate-btn" class="btn-primary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+                        Generate Font
+                    </button>
+                </div>
+            </div>
+
+            <div class="prompt-chips">
+                <span class="chip">Funky</span>
+                <span class="chip">Retro</span>
+                <span class="chip">Handwritten</span>
+                <span class="chip">Cursive</span>
+                <span class="chip">Luxury</span>
+                <span class="chip">Cyberpunk</span>
+                <span class="chip">Comic</span>
+                <span class="chip">Italic</span>
+                <span class="chip">Elegant</span>
+                <span class="chip">Gaming</span>
+                <span class="chip">Calligraphy</span>
+                <span class="chip">Minimalist</span>
+                <span class="chip">Neon</span>
+                <span class="chip">Fire</span>
+                <span class="chip">Ice</span>
+                <span class="chip">Galaxy</span>
+                <span class="chip">Sunset</span>
+                <span class="chip">Ocean</span>
+                <span class="chip">Gold</span>
+                <span class="chip">Pastel</span>
+                <span class="chip">Disco</span>
+                <span class="chip">Vintage</span>
+                <span class="chip">Nature</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Preview Showcase -->
+    <section class="live-preview-section">
+        <div class="glass-panel preview-showcase">
+            <div class="preview-header" style="justify-content: space-between; display: flex;">
+                <div style="display: flex; align-items: center;">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <span class="preview-title">Live Preview - "Neuromancer"</span>
+                </div>
+                <button class="btn-primary btn-small install-trigger" onclick="document.getElementById('install-modal').classList.add('active')">Install</button>
+            </div>
+            <div class="preview-content">
+                <div class="preview-alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="preview-alphabet lowercase">abcdefghijklmnopqrstuvwxyz</div>
+                <div class="preview-numbers">0123456789</div>
+                <div class="preview-sentence">The quick brown fox jumps over the lazy dog.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Generator Section -->
+    <section id="generator" class="generator-section">
+        <div class="section-header">
+            <h2>Fine-tune your vision</h2>
+            <p>Control every aspect of your generated typography</p>
+        </div>
+
+        <div class="generator-grid">
+            <div class="controls-panel glass-panel">
+                <h3>Style Controls</h3>
+                
+                <div class="control-group">
+                    <label>Weight</label>
+                    <input type="range" min="100" max="900" value="400" class="slider" id="ctrl-weight">
+                </div>
+                
+                <div class="control-group">
+                    <label>Width</label>
+                    <input type="range" min="50" max="150" value="100" class="slider" id="ctrl-width">
+                </div>
+                
+                <div class="control-group">
+                    <label>Roundness</label>
+                    <input type="range" min="0" max="100" value="0" class="slider" id="ctrl-roundness">
+                </div>
+
+                <div class="control-group">
+                    <label>Letter Spacing</label>
+                    <input type="range" min="-5" max="15" value="0" class="slider" id="ctrl-spacing">
+                </div>
+
+                <div class="control-group">
+                    <label>Base Style</label>
+                    <select class="dropdown" id="ctrl-category">
+                        <option value="sans-serif">Sans Serif</option>
+                        <option value="serif">Serif</option>
+                        <option value="script">Script</option>
+                        <option value="display">Display</option>
+                        <option value="monospace">Monospace</option>
+                        <option value="cursive">Cursive</option>
+                        <option value="fantasy">Fantasy</option>
+                        <option value="system-ui">System UI</option>
+                        <option value="pacifico">Pacifico</option>
+                        <option value="mangolina">Mangolina Script</option>
+                        <option value="arial">Arial</option>
+                        <option value="verdana">Verdana</option>
+                        <option value="trebuchet">Trebuchet MS</option>
+                        <option value="consolas">Consolas</option>
+                        <option value="segoe">Segoe UI</option>
+                    </select>
+                </div>
+
+                <div class="toggles-grid">
+                    <label class="toggle-container">
+                        <input type="checkbox" id="tgl-italic">
+                        <span class="toggle-btn">Italic</span>
+                    </label>
+                    <label class="toggle-container">
+                        <input type="checkbox" id="tgl-bold">
+                        <span class="toggle-btn">Bold</span>
+                    </label>
+                    <label class="toggle-container">
+                        <input type="checkbox" id="tgl-handwritten">
+                        <span class="toggle-btn">Handwritten</span>
+                    </label>
+                    <label class="toggle-container">
+                        <input type="checkbox" id="tgl-decorative">
+                        <span class="toggle-btn">Decorative</span>
+                    </label>
+                </div>
+                
+                <button class="btn-primary full-width mt-4" id="generate-custom-btn">Generate AI Font</button>
+            </div>
+
+            <!-- Dynamic Result View inside Generator -->
+            <div class="generator-result glass-panel" id="gen-result-area">
+                <div class="empty-state">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <p>Adjust controls and generate to see results</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="section-header">
+            <h2>Generated Font Gallery</h2>
+            <p>Explore concepts created by our community</p>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Card 1 -->
+            <div class="font-card glass-panel">
+                <div class="card-preview font-funk">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="card-details">
+                    <h3>FunkFlow</h3>
+                    <p>Energetic playful font with exaggerated curves.</p>
+                    <div class="card-actions">
+                        <button class="btn-icon" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        <button class="btn-icon" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                        <button class="btn-secondary btn-small install-trigger">Install</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="font-card glass-panel">
+                <div class="card-preview font-cyber">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="card-details">
+                    <h3>CyberEdge</h3>
+                    <p>Sharp futuristic geometric font.</p>
+                    <div class="card-actions">
+                        <button class="btn-icon" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        <button class="btn-icon" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                        <button class="btn-secondary btn-small install-trigger">Install</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="font-card glass-panel">
+                <div class="card-preview font-script">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="card-details">
+                    <h3>Velvet Script</h3>
+                    <p>Elegant handwritten luxury script.</p>
+                    <div class="card-actions">
+                        <button class="btn-icon" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        <button class="btn-icon" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                        <button class="btn-secondary btn-small install-trigger">Install</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="font-card glass-panel">
+                <div class="card-preview font-retro">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="card-details">
+                    <h3>Synthwave 84</h3>
+                    <p>Nostalgic 80s retro pixel and neon aesthetic.</p>
+                    <div class="card-actions">
+                        <button class="btn-icon" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        <button class="btn-icon" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                        <button class="btn-secondary btn-small install-trigger">Install</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="font-card glass-panel">
+                <div class="card-preview font-display">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="card-details">
+                    <h3>Monument</h3>
+                    <p>Bold, heavy display typeface for massive headlines.</p>
+                    <div class="card-actions">
+                        <button class="btn-icon" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        <button class="btn-icon" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                        <button class="btn-secondary btn-small install-trigger">Install</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="font-card glass-panel">
+                <div class="card-preview font-comic">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="card-details">
+                    <h3>Comic Boom</h3>
+                    <p>Fun, bouncy letters for cartoons and comics.</p>
+                    <div class="card-actions">
+                        <button class="btn-icon" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        <button class="btn-icon" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                        <button class="btn-secondary btn-small install-trigger">Install</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 7 -->
+            <div class="font-card glass-panel">
+                <div class="card-preview font-neon">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="card-details">
+                    <h3>Neon Glow</h3>
+                    <p>Bright, luminous, and glowing neon light sign style.</p>
+                    <div class="card-actions">
+                        <button class="btn-icon" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        <button class="btn-icon" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                        <button class="btn-secondary btn-small install-trigger" onclick="document.getElementById('install-modal').classList.add('active')">Install</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="font-card glass-panel">
+                <div class="card-preview font-typewriter">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="card-details">
+                    <h3>Typewriter Pro</h3>
+                    <p>Classic mechanical typewriter with ink bleed effects.</p>
+                    <div class="card-actions">
+                        <button class="btn-icon" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        <button class="btn-icon" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                        <button class="btn-secondary btn-small install-trigger" onclick="document.getElementById('install-modal').classList.add('active')">Install</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 9 -->
+            <div class="font-card glass-panel">
+                <div class="card-preview font-elegance">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="card-details">
+                    <h3>Elegance Serif</h3>
+                    <p>High-contrast, luxurious serif for high-end fashion.</p>
+                    <div class="card-actions">
+                        <button class="btn-icon" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        <button class="btn-icon" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                        <button class="btn-secondary btn-small install-trigger" onclick="document.getElementById('install-modal').classList.add('active')">Install</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 10 -->
+            <div class="font-card glass-panel">
+                <div class="card-preview font-disco">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="card-details">
+                    <h3>Disco Fever</h3>
+                    <p>Shimmering animated rainbow gradient for groovy retro vibes.</p>
+                    <div class="card-actions">
+                        <button class="btn-icon" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        <button class="btn-icon" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                        <button class="btn-secondary btn-small install-trigger" onclick="document.getElementById('install-modal').classList.add('active')">Install</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 11 -->
+            <div class="font-card glass-panel">
+                <div class="card-preview font-fire">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="card-details">
+                    <h3>Inferno</h3>
+                    <p>Flickering ember glow that brings the heat to any headline.</p>
+                    <div class="card-actions">
+                        <button class="btn-icon" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        <button class="btn-icon" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                        <button class="btn-secondary btn-small install-trigger" onclick="document.getElementById('install-modal').classList.add('active')">Install</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 12 -->
+            <div class="font-card glass-panel">
+                <div class="card-preview font-ice">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="card-details">
+                    <h3>Frostbite</h3>
+                    <p>Cool, glowing ice-blue type with a crisp frozen aesthetic.</p>
+                    <div class="card-actions">
+                        <button class="btn-icon" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        <button class="btn-icon" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                        <button class="btn-secondary btn-small install-trigger" onclick="document.getElementById('install-modal').classList.add('active')">Install</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 13 -->
+            <div class="font-card glass-panel">
+                <div class="card-preview font-glitch">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="card-details">
+                    <h3>Glitch Punk</h3>
+                    <p>RGB-split distortion that flickers like a broken signal.</p>
+                    <div class="card-actions">
+                        <button class="btn-icon" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        <button class="btn-icon" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                        <button class="btn-secondary btn-small install-trigger" onclick="document.getElementById('install-modal').classList.add('active')">Install</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 14 -->
+            <div class="font-card glass-panel">
+                <div class="card-preview font-crumble">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                <div class="card-details">
+                    <h3>Crumble</h3>
+                    <p>Worn, textured edges for a rustic, hand-weathered feel.</p>
+                    <div class="card-actions">
+                        <button class="btn-icon" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                        <button class="btn-icon" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+                        <button class="btn-secondary btn-small install-trigger" onclick="document.getElementById('install-modal').classList.add('active')">Install</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Font Playground -->
+    <section id="playground" class="playground-section">
+        <div class="section-header">
+            <h2>Interactive Playground</h2>
+            <p>Test your generated fonts with real-time controls</p>
+        </div>
+        
+        <div class="playground-container glass-panel">
+            <div class="playground-toolbar">
+                <div class="tool-group">
+                    <label>Size</label>
+                    <input type="range" id="pg-size" min="16" max="120" value="48">
+                </div>
+                <div class="tool-group">
+                    <label>Line Height</label>
+                    <input type="range" id="pg-lineheight" min="1" max="3" step="0.1" value="1.5">
+                </div>
+                <div class="tool-group">
+                    <label>Spacing</label>
+                    <input type="range" id="pg-spacing" min="-10" max="30" value="0">
+                </div>
+                <div class="tool-group">
+                    <label>Rotation</label>
+                    <input type="range" id="pg-rotation" min="-15" max="15" value="0">
+                </div>
+                <div class="tool-group">
+                    <label>Font</label>
+                    <select id="pg-font" class="dropdown" style="padding: 0.2rem;">
+                        <option value="inherit">Current</option>
+                        <option value="'Outfit', sans-serif">Outfit</option>
+                        <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                        <option value="'Pacifico', cursive">Pacifico</option>
+                        <option value="Georgia, serif">Georgia</option>
+                        <option value="Arial, sans-serif">Arial</option>
+                        <option value="'Comic Sans MS', cursive">Comic Sans</option>
+                        <option value="'Impact', fantasy">Impact</option>
+                    </select>
+                </div>
+                <div class="tool-group">
+                    <label>Color</label>
+                    <input type="color" id="pg-color" value="#ffffff" style="height: 30px; width: 40px; border: none; background: transparent;">
+                </div>
+            </div>
+            <textarea class="playground-input" id="pg-textarea">Enter your custom text to see it magically rendered with your chosen styles. Change sliders above to see real-time updates.</textarea>
+        </div>
+    </section>
+
+    <!-- AI Features -->
+    <section class="features-section">
+        <div class="features-grid">
+            <div class="feature-card glass-panel scroll-reveal">
+                <div class="icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                <h3>Prompt-to-Font</h3>
+                <p>Transform simple text descriptions into complete, usable typefaces instantly.</p>
+            </div>
+            <div class="feature-card glass-panel scroll-reveal">
+                <div class="icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></div>
+                <h3>Font Family Generation</h3>
+                <p>Generate matching weights and italic styles automatically from one concept.</p>
+            </div>
+            <div class="feature-card glass-panel scroll-reveal">
+                <div class="icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+                <h3>Smart Kerning</h3>
+                <p>AI-optimized letter spacing ensures professional quality out of the box.</p>
+            </div>
+            <div class="feature-card glass-panel scroll-reveal">
+                <div class="icon-wrapper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <h3>Commercial Ready</h3>
+                <p>Export professional font packages (TTF/OTF) with full commercial rights.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="testimonials-carousel">
+            <div class="testimonial-card glass-panel">
+                <p>"FontForge AI completely revolutionized how I approach branding. I generated a bespoke typeface in 10 minutes that would have taken weeks manually."</p>
+                <div class="author">
+                    <div class="avatar"></div>
+                    <div class="info">
+                        <h4>Sarah Jenkins</h4>
+                        <span>Art Director</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Duplicated for carousel effect -->
+            <div class="testimonial-card glass-panel">
+                <p>"The smart kerning feature is mind-blowing. It produces production-ready OTF files that require zero tweaking in external software."</p>
+                <div class="author">
+                    <div class="avatar"></div>
+                    <div class="info">
+                        <h4>Marcus Chen</h4>
+                        <span>Type Designer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-container">
+            <div class="accordion glass-panel">
+                <div class="accordion-header">
+                    <h3>Can I use generated fonts commercially?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Yes! All Pro and Studio plan generations include a full commercial license, allowing you to use the fonts in client work, physical products, and digital media without attribution.</p>
+                </div>
+            </div>
+            <div class="accordion glass-panel">
+                <div class="accordion-header">
+                    <h3>What formats can I download?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>You can export your generated fonts in TTF (TrueType Font), OTF (OpenType Font), WOFF, and WOFF2 formats for web usage.</p>
+                </div>
+            </div>
+            <div class="accordion glass-panel">
+                <div class="accordion-header">
+                    <h3>Does it support multiple languages?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Yes, FontForge AI generates full character sets covering extended Latin, Cyrillic, and basic symbol libraries by default.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                    <span>FontForge AI</span>
+                </div>
+                <p>Empowering designers with AI-driven typography generation.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Product</h4>
+                <a href="#">Features</a>
+                <a href="#">Showcase</a>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <a href="#">Documentation</a>
+                <a href="#">Blog</a>
+                <a href="#">Community</a>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 FontForge AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modals & Overlays -->
+    <!-- AI Generation Process Modal -->
+    <div id="generation-modal" class="modal-overlay">
+        <div class="modal-content glass-panel gen-modal">
+            <h2 class="gradient-text">Generating Font...</h2>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="gen-progress"></div>
+            </div>
+            <ul class="generation-steps" id="gen-steps">
+                <li class="step pending">Connecting to Hugging Face...</li>
+                <li class="step pending">Generating typography image...</li>
+                <li class="step pending">Finalizing...</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Installation Modal -->
+    <div id="install-modal" class="modal-overlay">
+        <div class="modal-content glass-panel install-modal">
+            <button class="close-btn">&times;</button>
+            <h2>Installation Package</h2>
+            <div class="package-preview">
+                <div class="pkg-header">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <div>
+                        <h3>Font Package Details</h3>
+                        <p>Ready for deployment</p>
+                    </div>
+                </div>
+                <ul class="pkg-includes">
+                    <li>✓ Uppercase letters</li>
+                    <li>✓ Lowercase letters</li>
+                    <li>✓ Numbers</li>
+                    <li>✓ Symbols</li>
+                    <li>✓ Punctuation</li>
+                    <li>✓ OpenType Features</li>
+                </ul>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary">Download TTF</button>
+                <button class="btn-secondary">Download OTF</button>
+                <button class="btn-primary install-action-btn">Install Locally</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
